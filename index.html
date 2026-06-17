@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nikolaj de Lousanoff — Entrepreneur, Palma de Mallorca</title>
+<meta name="description" content="Connecting people, business & opportunities between DACH and Mallorca.">
+<meta property="og:title" content="Nikolaj de Lousanoff — Entrepreneur, Palma de Mallorca">
+<meta property="og:description" content="Connecting people, business & opportunities between DACH and Mallorca.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/hero-palma.jpg">
+<meta property="og:url" content="https://delousanoff.com">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap');
+
+:root{
+  --gold:#C8A96E;
+  --dark:#1A1A1A;
+  --darker:#111111;
+  --darkest:#0D0D0D;
+  --muted:#666666;
+  --bg-light:#F8F6F2;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Inter',sans-serif;
+  color:var(--dark);
+  background:#fff;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;width:100%;height:100%;object-fit:cover;}
+a{text-decoration:none;color:inherit;}
+.serif{font-family:'Cormorant Garamond',serif;}
+
+.fade-in{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease;}
+.fade-in.visible{opacity:1;transform:translateY(0);}
+
+/* ===== NAV ===== */
+.nav{
+  position:sticky;top:0;z-index:100;
+  background:#fff;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 7%;
+  border-bottom:1px solid rgba(0,0,0,0.07);
+  transition:box-shadow .3s ease;
+}
+.nav.scrolled{box-shadow:0 4px 20px rgba(0,0,0,0.06);}
+.logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:500;letter-spacing:.5px;}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{
+  font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;color:var(--dark);
+  padding-bottom:6px;border-bottom:1px solid transparent;
+}
+.nav-links a.active{border-bottom-color:var(--dark);}
+.btn-outline-dark{
+  border:1px solid var(--dark);padding:10px 20px;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:600;
+  white-space:nowrap;
+}
+.nav-toggle{display:none;}
+
+/* ===== HERO ===== */
+.hero{
+  position:relative;min-height:85vh;display:flex;align-items:center;
+  background:#000;
+}
+.hero-bg{position:absolute;inset:0;}
+.hero-bg img{width:100%;height:100%;object-fit:cover;}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to right, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.45) 35%, rgba(0,0,0,0.18) 100%);}
+.hero-content{position:relative;z-index:2;max-width:550px;padding-left:7%;color:#fff;}
+.gold-rule{width:40px;height:2px;background:var(--gold);margin:0 0 18px;}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;font-weight:300;font-size:58px;line-height:1.1;
+}
+.hero .sub{
+  font-size:11px;letter-spacing:3px;font-weight:600;margin-top:22px;color:#fff;
+}
+.hero p{
+  font-size:14px;line-height:1.7;color:rgba(255,255,255,0.75);max-width:380px;margin-top:18px;
+}
+.hero-buttons{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap;}
+.btn{
+  display:inline-block;padding:12px 24px;font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  font-weight:600;border:1px solid;background:transparent;cursor:pointer;
+  transition:background .25s ease,color .25s ease;
+}
+.btn-gold{border-color:var(--gold);color:var(--gold);}
+.btn-gold:hover{background:var(--gold);color:#000;}
+.btn-white{border-color:#fff;color:#fff;}
+.btn-white:hover{background:#fff;color:#000;}
+.btn-black{border:none;background:var(--dark);color:#fff;padding:13px 24px;font-size:10px;}
+.btn-black:hover{background:#000;}
+
+/* ===== SECTIONS GENERIC ===== */
+section{padding:90px 7%;}
+.eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold);font-weight:600;text-transform:uppercase;}
+.two-col{display:grid;gap:60px;}
+.story{grid-template-columns:35% 1fr;}
+.ventures{grid-template-columns:30% 1fr;}
+.insights{grid-template-columns:25% 1fr;}
+
+/* ===== STORY ===== */
+.story-left h2{
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-size:44px;line-height:1.15;color:var(--dark);margin-top:14px;
+}
+.story-left p{font-size:14px;line-height:1.8;color:var(--muted);margin-top:18px;white-space:pre-line;}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.photo-item .ph{height:280px;overflow:hidden;}
+.photo-item figcaption{margin-top:10px;font-size:10px;letter-spacing:2px;color:#999;text-transform:uppercase;font-weight:500;}
+
+/* ===== VENTURES (dark) ===== */
+.ventures-section{background:var(--darker);color:#fff;}
+.ventures-left h2{
+  font-family:'Cormorant Garamond',serif;font-size:44px;line-height:1.2;color:#fff;margin-top:14px;white-space:pre-line;
+}
+.ventures-left .btn{margin-top:30px;}
+.project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;}
+.project-card{display:flex;flex-direction:column;}
+.project-visual{
+  position:relative;height:300px;overflow:hidden;display:flex;align-items:center;justify-content:center;
+}
+.project-visual .overlay{position:absolute;inset:0;}
+.project-visual .label{position:relative;z-index:2;text-align:center;color:#fff;}
+.project-visual.plain{background:#2A2A2A;}
+.clatu-mark{
+  width:84px;height:84px;background:#D8472F;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto;
+}
+.clatu-mark span{
+  font-family:'Cormorant Garamond',serif;color:#fff;font-size:22px;letter-spacing:1px;
+}
+.fwc-mark{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.fwc-mark svg{width:30px;height:46px;}
+.fwc-mark .fwc-words{
+  font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:15px;letter-spacing:2px;
+  text-align:center;line-height:1.5;text-transform:uppercase;
+}
+.pc-title.serif-gold{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-weight:400;
+  letter-spacing:0.5px;
+  text-transform:none;
+  color:var(--gold);
+  font-size:28px;
+}
+.pc-sub.gold-line{
+  color:rgba(255,255,255,0.7);
+  margin-top:10px;
+}
+.pc-sub.gold-line::before{
+  content:"";
+  display:block;
+  width:30px;
+  height:1px;
+  background:var(--gold);
+  margin:0 auto 10px;
+}
+.pc-title{font-family:'Cormorant Garamond',serif;font-size:24px;letter-spacing:2px;text-transform:uppercase;}
+.pc-title.italic{font-style:italic;text-transform:none;letter-spacing:0;font-size:26px;}
+.pc-sub{font-size:11px;letter-spacing:2px;margin-top:8px;color:rgba(255,255,255,0.85);}
+.circle-icon{width:46px;height:46px;border:1.5px solid #fff;border-radius:50%;margin:0 auto 14px;}
+.project-meta{margin-top:18px;}
+.project-meta h3{font-size:16px;font-weight:600;color:#fff;}
+.project-meta p{font-size:13px;color:#999;line-height:1.6;margin-top:6px;}
+.discover{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:600;margin-top:14px;display:inline-block;text-transform:uppercase;}
+
+/* ===== INSIGHTS ===== */
+.insights-left h2{
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-size:40px;line-height:1.2;color:var(--dark);margin-top:14px;white-space:pre-line;
+}
+.article-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;}
+.article-photo{height:200px;overflow:hidden;}
+.article-cat{font-size:9px;letter-spacing:2px;color:var(--gold);font-weight:600;margin-top:16px;text-transform:uppercase;}
+.article-title{font-size:15px;font-weight:500;line-height:1.4;color:var(--dark);margin-top:8px;}
+.read-link{font-size:9px;letter-spacing:2px;color:var(--dark);font-weight:600;margin-top:12px;display:inline-block;text-transform:uppercase;}
+
+/* ===== FOOTER CTA ===== */
+.footer-cta{
+  position:relative;min-height:320px;display:flex;align-items:center;padding:0 7%;
+}
+.footer-cta-bg{position:absolute;inset:0;}
+.footer-cta-bg img{width:100%;height:100%;object-fit:cover;}
+.footer-cta-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.5);}
+.footer-cta-content{position:relative;z-index:2;max-width:40%;}
+.footer-cta-content h2{
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-size:42px;line-height:1.25;color:#fff;
+}
+
+/* ===== FOOTER ===== */
+footer{background:var(--darkest);color:#fff;padding:60px 7% 0;}
+.footer-grid{display:grid;grid-template-columns:1.2fr 1.6fr 1fr 1fr;gap:40px;padding-bottom:48px;}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:22px;margin-bottom:14px;}
+.footer-copy{font-size:12px;color:#777;}
+.footer-col h4{font-size:11px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:14px;font-weight:600;}
+.footer-col p{font-size:13px;color:#aaa;line-height:1.7;}
+.footer-col .btn{margin-top:18px;}
+.footer-contact p{font-size:13px;color:#ccc;margin-bottom:10px;}
+.footer-contact span{display:block;font-size:10px;letter-spacing:2px;color:#777;margin-bottom:4px;text-transform:uppercase;}
+.social-icons{display:flex;gap:14px;margin-top:6px;}
+.social-icons a{
+  width:36px;height:36px;border:1px solid #444;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:14px;transition:border-color .2s ease,color .2s ease;color:#ccc;
+}
+.social-icons a:hover{border-color:var(--gold);color:var(--gold);}
+.footer-bottom{
+  border-top:1px solid #2a2a2a;padding:24px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;
+}
+.footer-bottom-links{display:flex;gap:28px;list-style:none;flex-wrap:wrap;}
+.footer-bottom-links a{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#888;}
+.footer-bottom-links a:hover{color:var(--gold);}
+.legal-links{display:flex;gap:20px;}
+.legal-links a{font-size:11px;color:#666;}
+.legal-links a:hover{color:var(--gold);}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:900px){
+  .photo-grid,.article-grid{grid-template-columns:1fr;}
+  .project-grid{grid-template-columns:repeat(2,1fr);}
+  .two-col{grid-template-columns:1fr !important;}
+  .footer-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media (max-width:520px){
+  .project-grid{grid-template-columns:1fr;}
+}
+@media (max-width:768px){
+  .nav-links{display:none;}
+  .hero h1{font-size:38px;}
+  .hero-content{max-width:90%;padding-left:6%;padding-right:6%;}
+  section{padding:60px 6%;}
+  .story-left h2,.ventures-left h2{font-size:32px;}
+  .footer-grid{grid-template-columns:1fr;}
+  .footer-cta-content{max-width:90%;}
+  .footer-cta{padding:60px 6%;min-height:auto;}
+  .footer-bottom{flex-direction:column;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="logo">de Lousanoff</div>
+  <ul class="nav-links">
+    <li><a href="#" class="active">Home</a></li>
+    <li><a href="#story">About</a></li>
+    <li><a href="#ventures">Projects</a></li>
+    <li><a href="#insights">Insights</a></li>
+    <li><a href="#contact">Connect</a></li>
+  </ul>
+  <a href="#contact" class="btn-outline-dark">Let's Connect</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg">
+    <img src="images/hero-palma.jpg" alt="Palma Cathedral and harbor at golden hour">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="gold-rule"></div>
+    <h1 class="serif">Connecting People,<br>Business &amp; Opportunities<br>between DACH and Mallorca.</h1>
+    <div class="sub">ENTREPRENEUR. COMMUNITY BUILDER.<br>STRATEGIC CONNECTOR.</div>
+    <p>For more than 15 years I have been building businesses, partnerships and communities across Europe. Today I help entrepreneurs, investors, brands and families create meaningful opportunities between Germany, Austria, Switzerland and Mallorca.</p>
+    <div class="hero-buttons">
+      <a href="#ventures" class="btn btn-gold">Explore Projects</a>
+      <a href="#contact" class="btn btn-white">Schedule a Conversation</a>
+    </div>
+  </div>
+</section>
+
+<section id="story">
+  <div class="two-col story">
+    <div class="story-left fade-in">
+      <div class="eyebrow">MY STORY</div>
+      <h2>A journey shaped<br>by people, places<br>and possibilities.</h2>
+      <div class="gold-rule"></div>
+      <p>From Hamburg to Mallorca. From startups to established brands. From building companies to building communities.
+
+My path has always been about connecting the right people and creating value together.</p>
+      <a href="#about" class="btn btn-black">More About Me</a>
+    </div>
+    <div class="photo-grid">
+      <figure class="photo-item fade-in">
+        <div class="ph"><img src="images/entrepreneur.jpg" alt="Nikolaj de Lousanoff, entrepreneur, with his daughter by the harbor"></div>
+        <figcaption>Entrepreneur</figcaption>
+      </figure>
+      <figure class="photo-item fade-in">
+        <div class="ph"><img src="images/family.jpg" alt="Nikolaj de Lousanoff with his family at sunset on the beach"></div>
+        <figcaption>Family Man</figcaption>
+      </figure>
+      <figure class="photo-item fade-in">
+        <div class="ph"><img src="images/mallorquiner.jpg" alt="Wine being poured at a Mallorca vineyard"></div>
+        <figcaption>Mallorquiner</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="ventures" class="ventures-section">
+  <div class="two-col ventures">
+    <div class="ventures-left fade-in">
+      <div class="eyebrow">PROJECTS &amp; VENTURES</div>
+      <h2 class="serif">Building ventures.
+Creating connections.
+Generating impact.</h2>
+      <div class="gold-rule"></div>
+      <a href="#" class="btn btn-white">View All Projects</a>
+    </div>
+    <div class="project-grid">
+      <div class="project-card fade-in">
+        <div class="project-visual">
+          <img src="images/palma-circle.jpg" alt="The Palma Circle — curated community for international families and entrepreneurs in Mallorca" style="position:absolute;inset:0;">
+          <div class="overlay" style="background:rgba(0,0,0,0.15);"></div>
+          <div class="label">
+            <div class="circle-icon"></div>
+          </div>
+        </div>
+        <div class="project-meta">
+          <h3>Palma Circle</h3>
+          <p>Private community for entrepreneurs and families on Mallorca.</p>
+          <a href="#" class="discover">Discover More →</a>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <div class="project-visual">
+          <img src="images/mallorquiner-card.jpg" alt="Der Mallorquiner — wine experience on Mallorca" style="position:absolute;inset:0;">
+          <div class="overlay" style="background:rgba(0,0,0,0.3);"></div>
+          <div class="label">
+            <div class="pc-title italic">der mallorquiner</div>
+          </div>
+        </div>
+        <div class="project-meta">
+          <h3>Der Mallorquiner</h3>
+          <p>Premium experiences, wine &amp; stories from the real Mallorca.</p>
+          <a href="#" class="discover">Discover More →</a>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <div class="project-visual">
+          <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400&q=80" alt="Earth from space at night, global business network" style="position:absolute;inset:0;">
+          <div class="overlay" style="background:rgba(0,0,0,0.55);"></div>
+          <div class="label">
+            <div class="clatu-mark"><span>CLATU</span></div>
+            <div class="pc-sub" style="margin-top:14px;">Growth &amp; Partnerships</div>
+          </div>
+        </div>
+        <div class="project-meta">
+          <h3>CLATU</h3>
+          <p>Food &amp; beverage consulting for European market entry — go-to-market strategy, B2B sales structures and distribution partnerships between DACH and Spain.</p>
+          <a href="https://clatu.com/food-consulting/" class="discover" target="_blank" rel="noopener">Discover More →</a>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <div class="project-visual">
+          <img src="images/fwc-gastro.jpg" alt="Plated dish showcasing modern gastro concepts" style="position:absolute;inset:0;">
+          <div class="overlay" style="background:rgba(0,0,0,0.6);"></div>
+          <div class="label">
+            <div class="fwc-mark">
+              <div class="fwc-words">Food and<br>Wine<br>Culture</div>
+            </div>
+          </div>
+        </div>
+        <div class="project-meta">
+          <h3>Food &amp; Wine Culture</h3>
+          <p>A specialist network connecting food &amp; wine experts, producers and brands to help them enter and grow in European markets.</p>
+          <a href="https://www.foodandwineculture.com/food-consulting-for-european-market-entry/" class="discover" target="_blank" rel="noopener">Discover More →</a>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <div class="project-visual">
+          <img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=400&q=80" alt="Skyscrapers viewed from below, holding and investment theme" style="position:absolute;inset:0;">
+          <div class="overlay" style="background:rgba(10,10,10,0.62);"></div>
+          <div class="label">
+            <div class="pc-title serif-gold">NdL Ventures</div>
+            <div class="pc-sub gold-line">Investments &amp; Advisory</div>
+          </div>
+        </div>
+        <div class="project-meta">
+          <h3>NdL Ventures</h3>
+          <p>Investments &amp; advisory for entrepreneurs and growing companies.</p>
+          <a href="#" class="discover">Discover More →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="insights">
+  <div class="two-col insights">
+    <div class="insights-left fade-in">
+      <div class="eyebrow">INSIGHTS</div>
+      <h2>Ideas, insights
+and inspiration.</h2>
+      <div class="gold-rule"></div>
+      <a href="#" class="btn btn-outline-dark" style="display:inline-block;">All Insights</a>
+    </div>
+    <div class="article-grid">
+      <article class="fade-in">
+        <div class="article-photo"><img src="images/hero-palma-thumb.jpg" alt="Palma Cathedral skyline"></div>
+        <div class="article-cat">Business</div>
+        <h3 class="article-title">Why Mallorca is more than a beautiful place to live.</h3>
+        <a href="#" class="read-link">Read Article →</a>
+      </article>
+      <article class="fade-in">
+        <div class="article-photo"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&q=80" alt="Lifestyle balance"></div>
+        <div class="article-cat">Lifestyle</div>
+        <h3 class="article-title">Building a life and business that fit together.</h3>
+        <a href="#" class="read-link">Read Article →</a>
+      </article>
+      <article class="fade-in">
+        <div class="article-photo"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80" alt="Networking and connections"></div>
+        <div class="article-cat">Network</div>
+        <h3 class="article-title">The power of the right connections.</h3>
+        <a href="#" class="read-link">Read Article →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="footer-cta" id="contact" style="padding:0;">
+  <div class="footer-cta-bg">
+    <img src="https://images.unsplash.com/photo-1601581875309-fafbf2d3ed3a?w=1800&q=80" alt="Typical Mallorca cala with turquoise water and pine cliffs">
+  </div>
+  <div class="footer-cta-overlay"></div>
+  <div class="footer-cta-content fade-in">
+    <h2>Let's create something
+meaningful together.</h2>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="footer-logo serif">de Lousanoff</div>
+      <p class="footer-copy">© 2026 de Lousanoff. All rights reserved.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Let's Connect</h4>
+      <p>Open for new connections, partnerships and exciting opportunities.</p>
+      <a href="#" class="btn btn-white">Schedule a Call</a>
+    </div>
+    <div class="footer-col footer-contact">
+      <span>Email</span>
+      <p>hello@delousanoff.com</p>
+      <span>Phone / WhatsApp</span>
+      <p>+34 679 130 022</p>
+      <span>Location</span>
+      <p>Palma de Mallorca</p>
+    </div>
+    <div class="footer-col">
+      <h4>Follow</h4>
+      <div class="social-icons">
+        <a href="#" aria-label="LinkedIn">in</a>
+        <a href="#" aria-label="Instagram">◎</a>
+        <a href="#" aria-label="X">𝕏</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <ul class="footer-bottom-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#story">About</a></li>
+      <li><a href="#ventures">Projects</a></li>
+      <li><a href="#insights">Insights</a></li>
+      <li><a href="#contact">Connect</a></li>
+    </ul>
+    <div class="legal-links">
+      <a href="#">Impressum</a>
+      <a href="#">Privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  var nav = document.getElementById('nav');
+  window.addEventListener('scroll', function(){
+    nav.classList.toggle('scrolled', window.scrollY > 10);
+  });
+
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.15});
+
+  document.querySelectorAll('.fade-in').forEach(function(el){
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
